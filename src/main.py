@@ -271,7 +271,8 @@ async def run_scraper(inp: dict[str, Any]) -> tuple[list[dict[str, Any]], list[d
 
 
 async def main() -> None:
-    if HAS_APIFY and os.environ.get("APIFY_IS_AT_HOME"):
+    if os.environ.get("APIFY_IS_AT_HOME") or os.environ.get("APIFY_TOKEN") or os.environ.get("APIFY_DEFAULT_DATASET_ID"):
+        from apify import Actor  # fail loudly in Apify cloud if SDK import breaks
         async with Actor:
             inp = await Actor.get_input() or {}
             markets, arbs = await run_scraper(inp)
