@@ -1,0 +1,34 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Markets Overview",
+      "transformation": {
+        "fields": [
+          "platform",
+          "question",
+          "yesProb",
+          "noProb",
+          "volumeUsd",
+          "volume24hUsd",
+          "closeTime",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "platform": { "label": "Exchange", "format": "text" },
+          "question": { "label": "Market Question", "format": "text" },
+          "yesProb": { "label": "YES Prob", "format": "number" },
+          "noProb": { "label": "NO Prob", "format": "number" },
+          "volumeUsd": { "label": "Volume ($)", "format": "number" },
+          "volume24hUsd": { "label": "24h Vol ($)", "format": "number" },
+          "closeTime": { "label": "Close Time", "format": "date" },
+          "url": { "label": "Market URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

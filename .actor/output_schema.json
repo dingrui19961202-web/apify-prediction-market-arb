@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Prediction Market Odds & Arbitrage Output",
+  "properties": {
+    "markets": {
+      "type": "string",
+      "title": "Normalized Markets & Arbitrage Pairs",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

@@ -1,12 +1,16 @@
 {
   "actorSpecification": 1,
   "name": "prediction-market-odds-arb",
-  "title": "Prediction Market Odds & Arbitrage Scraper (Polymarket + Kalshi + Manifold)",
+  "title": "Prediction Market Odds & Arb (Polymarket, Kalshi, Manifold)",
   "description": "Fetch normalized live odds, volumes, liquidity, and cross-exchange arbitrage spreads across Polymarket, Kalshi, and Manifold Markets using official public APIs with zero proxy costs.",
   "version": "1.0",
   "meta": {
     "templateId": "python-empty"
   },
   "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
   "dockerfile": "../Dockerfile"
 }
