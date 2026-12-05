@@ -1,0 +1,51 @@
+{
+  "title": "Prediction Market Odds & Arbitrage Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "platforms": {
+      "title": "Platforms to Scrape",
+      "type": "array",
+      "description": "Select which prediction market exchanges to query.",
+      "default": ["polymarket", "kalshi", "manifold"],
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["polymarket", "kalshi", "manifold"]
+      }
+    },
+    "query": {
+      "title": "Keyword Filter (optional)",
+      "type": "string",
+      "description": "Filter markets containing this keyword (e.g. 'bitcoin', 'fed', 'election', 'weather'). Leave blank for top active markets by volume.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxMarketsPerPlatform": {
+      "title": "Max Markets Per Platform",
+      "type": "integer",
+      "description": "Maximum number of open markets to return per exchange (10-500).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "minVolumeUsd": {
+      "title": "Minimum Volume (USD)",
+      "type": "number",
+      "description": "Only return markets with at least this much trading volume.",
+      "default": 1000
+    },
+    "detectArbitrage": {
+      "title": "Detect Cross-Exchange Spreads",
+      "type": "boolean",
+      "description": "Automatically match similar questions across exchanges and flag price divergences.",
+      "default": true
+    },
+    "minSpreadPct": {
+      "title": "Minimum Arbitrage Spread (%)",
+      "type": "number",
+      "description": "Minimum percentage-point gap between exchanges to include in arbitrage pairs.",
+      "default": 5.0
+    }
+  }
+}
